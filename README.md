@@ -43,13 +43,12 @@
 | `/terms-of-use` | `src/pages/terms-of-use.astro` | ✅ |
 | `/redirect` | `src/pages/redirect.astro` · cartão de visitas digital | ❌ |
 | `/404` | `src/pages/404.astro` | ❌ |
-| `/water-arc` | `src/pages/water-arc.astro` · hero alternativo para comparação | ❌ |
 
 > Nenhuma URL mostra `.html` ou barra no final. O Astro gera `nome.html` (`build.format: 'file'`) e o `.htaccess` serve cada página em `/nome`, com 301 para qualquer endereço antigo.
 
 ## Seções da home
 
-1. **Hero** com vídeo de fundo e o H1 aprovado
+1. **Hero Underground** com vídeo de fundo e o H1 aprovado
 2. **Faixa** em loop com os diferenciais
 3. **Serviços** em painéis que abrem no desktop e cards abertos no celular
 4. **What is your lawn telling you?** · diagnóstico visual por sintoma
@@ -139,7 +138,6 @@ O `public/api/request.php` envia o pedido para o e-mail do dono e bloqueia spam 
 - [ ] Link da página do Facebook em `business.facebook`
 - [ ] Link ou textos das avaliações do Google
 - [ ] Fotos originais dos serviços em alta resolução
-- [ ] Escolha final do hero e remoção de `/water-arc`
 - [ ] Conteúdo das próximas páginas
 
 ## Regras de texto
