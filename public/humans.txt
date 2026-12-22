@@ -1,0 +1,17 @@
+/* TEAM */
+Strategy, design and development: Eu Sou TS
+Site: https://eusouts.com.br
+Location: Brazil
+
+/* CLIENT */
+Ferrari Irrigation Inc.
+Owner: Vinicios Ferrari Orlandelli
+Location: Cape Cod, Massachusetts, USA
+Instagram: @ferrari_irrigation
+
+/* SITE */
+Last update: 2026/12/22
+Language: English (US)
+Standards: HTML5, CSS3, WCAG 2.2 AA, Schema.org
+Components: Astro, Tailwind CSS, Poppins
+Hosting: Hostinger

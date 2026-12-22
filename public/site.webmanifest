@@ -1,0 +1,17 @@
+{
+  "name": "Ferrari Irrigation Inc.",
+  "short_name": "Ferrari",
+  "description": "Sprinkler installation, repair and seasonal irrigation service on Cape Cod, handled by the owner.",
+  "lang": "en-US",
+  "start_url": "/",
+  "scope": "/",
+  "display": "minimal-ui",
+  "background_color": "#ffffff",
+  "theme_color": "#124672",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

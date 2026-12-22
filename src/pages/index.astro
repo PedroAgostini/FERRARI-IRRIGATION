@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/home/Hero.astro';
+import Marquee from '../components/home/Marquee.astro';
+import Services from '../components/home/Services.astro';
+import LawnCheck from '../components/home/LawnCheck.astro';
+import Projects from '../components/home/Projects.astro';
+import Ground from '../components/home/Ground.astro';
+import Reviews from '../components/home/Reviews.astro';
+import About from '../components/home/About.astro';
+import Steps from '../components/home/Steps.astro';
+import RequestForm from '../components/RequestForm.astro';
+import ServiceArea from '../components/ServiceArea.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base
+  title="Cape Cod Irrigation and Sprinkler Repair | Ferrari Irrigation"
+  description="Sprinkler installation, repair, spring start-up and winterization on Cape Cod. The owner inspects your yard and does the work. Call (508) 280-5481."
+  themeColor="#0f3a5f"
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Marquee />
+    <Services />
+    <LawnCheck />
+    <Projects />
+    <Ground />
+    <Reviews />
+    <About />
+    <Steps />
+    <RequestForm />
+    <ServiceArea />
+  </main>
+  <Footer />
+</Base>

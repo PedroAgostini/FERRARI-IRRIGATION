@@ -1,0 +1,100 @@
+---
+/* Structure adapted from 21st.dev "Expand on hover" (7276). One panel is always open. Hover, tap and keyboard all work. */
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { services } from '../../data/business';
+import install from '../../assets/svc-install.jpg';
+import repair from '../../assets/popup-poster.jpg';
+import startup from '../../assets/fan.jpg';
+import winter from '../../assets/svc-winter.jpg';
+import inspection from '../../assets/svc-inspection.jpg';
+import lights from '../../assets/project-lighting-2.jpg';
+const media = [
+  { src: install, pos: '50% 12%', alt: 'Cutaway of a pop-up sprinkler set in sandy soil' },
+  { src: repair, pos: '47% 50%', alt: 'Pop-up sprinkler head spraying in the grass' },
+  { src: startup, pos: '51% 70%', alt: 'Sprinkler running on a lawn in morning sun' },
+  { src: winter, pos: '60% 50%', alt: 'Shingled house behind a maple in fall colors' },
+  { src: inspection, pos: '50% 60%', alt: 'Sprinkler spray lit from behind' },
+  { src: lights, pos: '30% 60%', alt: 'Brick walkway lit by path lights at night' },
+];
+---
+<section id="services" class="services" aria-labelledby="services-h">
+  <div class="wrap">
+    <h2 id="services-h" class="h2">Our irrigation services</h2>
+    <ul>
+      {services.map((s, i) => (
+        <li class:list={['panel', i === 0 && 'on']}>
+          <Picture src={media[i].src} formats={['avif', 'webp']} widths={[500, 900, 1300]} sizes="(max-width: 899px) 100vw, 760px" alt={media[i].alt} loading="lazy" pictureAttributes={{ class: 'pic' }} style={`object-position:${media[i].pos}`} />
+          <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`svc-${i}`}>{s.name}</button></h3>
+          <div class="body" id={`svc-${i}`}>
+            <p>{s.text}</p>
+            {s.href
+              ? <a class="btn btn-lime" href={s.href} aria-label={`Learn more about ${s.name}`}>Learn more<Icon name="arrow" /></a>
+              : <a class="btn btn-lime" href="#request" data-service={s.name}>Request this service<Icon name="arrow" /></a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .services { background: #fff; padding-block: var(--sec); }
+  .h2 { text-align: center; }
+  ul { display: flex; gap: 10px; height: 520px; margin-top: clamp(28px, 3.5vw, 48px); }
+  .panel { position: relative; flex: 1 1 0; min-width: 0; overflow: clip; border-radius: 22px; background: var(--color-deep); color: #fff; transition: flex-grow .7s var(--ease-water); }
+  .panel.on { flex-grow: 6.2; }
+  .panel :global(.pic) { position: absolute; inset: 0; }
+  .panel :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .panel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(8 35 56 / .4), rgb(8 35 56 / .7)); transition: opacity .5s; }
+  .panel::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent 30%, rgb(8 35 56 / .93) 74%); opacity: 0; transition: opacity .5s; }
+  .panel.on::before { opacity: 1; }
+  .panel.on::after { opacity: 0; }
+  h3 { position: absolute; z-index: 3; inset: 0; }
+  h3 button { position: absolute; inset: 0; width: 100%; text-align: left; font-weight: 600; font-size: 1.1875rem; line-height: 1.2; color: #fff; writing-mode: vertical-rl; rotate: 180deg; padding: 26px 0; display: flex; align-items: center; justify-content: flex-start; white-space: nowrap; outline-offset: -5px; }
+  h3 button:focus-visible { outline-color: var(--color-lime); border-radius: 22px; }
+  .on h3 { inset: auto 0 0; height: 218px; pointer-events: none; }
+  .on h3 button { writing-mode: horizontal-tb; rotate: none; align-items: flex-start; padding: 0 32px; font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -.015em; }
+  .body { position: absolute; z-index: 4; left: 32px; right: 32px; bottom: 30px; height: 142px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; visibility: hidden; opacity: 0; }
+  .on .body { visibility: visible; opacity: 1; transition: opacity .45s .22s; }
+  .body p { max-width: 52ch; color: #e3eef5; }
+  @media (min-width: 900px) { .body { width: min(560px, 44vw); } }
+  /* Phones and tablets: same photo cards as the open panel, all of them open. */
+  @media (max-width: 899px) {
+    ul { flex-direction: column; height: auto; gap: 12px; }
+    .panel, .panel.on { flex: none; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(440px, 112vw); }
+    .panel::before { opacity: 1; background: linear-gradient(transparent 22%, rgb(8 35 56 / .93) 66%); }
+    .panel::after { opacity: 0; }
+    .panel h3, .on h3 { position: relative; inset: auto; height: auto; pointer-events: none; }
+    .panel h3 button, .on h3 button { position: static; display: block; height: auto; writing-mode: horizontal-tb; rotate: none; white-space: normal; padding: 0 22px; font-size: 1.375rem; letter-spacing: -.015em; }
+    .panel .body { position: relative; inset: auto; visibility: visible; opacity: 1; height: auto; gap: 18px; padding: 10px 22px 24px; }
+  }
+  /* Tablets: two cards per row. */
+  @media (min-width: 600px) and (max-width: 899px) {
+    ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .panel, .panel.on { min-height: 460px; }
+    .panel h3 button, .on h3 button { font-size: 1.25rem; }
+  }
+</style>
+<script>
+  const panels = [...document.querySelectorAll<HTMLElement>('.panel')];
+  const open = (panel: HTMLElement) => panels.forEach((p) => {
+    p.classList.toggle('on', p === panel);
+    p.querySelector('h3 button')!.setAttribute('aria-expanded', String(p === panel));
+  });
+  const hover = matchMedia('(hover: hover) and (min-width: 900px)');
+  /* On small screens all cards are open, so the title buttons step out of the way. */
+  const small = matchMedia('(max-width: 899px)');
+  const fit = () => panels.forEach((p) => {
+    const b = p.querySelector('h3 button')!;
+    b.setAttribute('aria-expanded', String(small.matches || p.classList.contains('on')));
+    if (small.matches) b.setAttribute('tabindex', '-1'); else b.removeAttribute('tabindex');
+  });
+  small.addEventListener('change', fit);
+  fit();
+  for (const panel of panels) {
+    let wait: number;
+    panel.querySelector('h3 button')!.addEventListener('click', () => open(panel));
+    panel.addEventListener('pointerenter', () => { if (hover.matches) wait = window.setTimeout(() => open(panel), 110); });
+    panel.addEventListener('pointerleave', () => clearTimeout(wait));
+  }
+</script>

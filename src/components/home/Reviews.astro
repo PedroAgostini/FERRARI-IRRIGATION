@@ -1,0 +1,24 @@
+---
+/* Card structure from 21st.dev "Testimonial Card" (926). Renders nothing until real reviews are added in data/business.ts. */
+import Icon from '../Icon.astro';
+import { reviews } from '../../data/business';
+---
+{reviews.length > 0 && (
+  <section id="reviews" class="reviews" aria-labelledby="reviews-h">
+    <div class="wrap">
+      <h2 id="reviews-h" class="h2">What our clients say</h2>
+      <ul>
+        {reviews.map((r) => <li><blockquote>{r.text}</blockquote><p><strong>{r.name}</strong>{r.town && <span>{r.town}</span>}</p></li>)}
+      </ul>
+      <a class="btn btn-forest" href="#request">Become our next review<Icon name="arrow" /></a>
+    </div>
+  </section>
+)}
+<style>
+  .reviews { background: var(--color-mist); padding-block: var(--sec); }
+  ul { display: grid; gap: 20px; margin-block: clamp(28px, 3.5vw, 48px); grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+  li { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 30px; border-radius: 22px; background: #fff; }
+  blockquote { font-size: 1.125rem; }
+  strong { display: block; font-weight: 600; color: var(--color-navy); }
+  span { color: #3c5263; }
+</style>

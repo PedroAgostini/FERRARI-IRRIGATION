@@ -1,0 +1,190 @@
+---
+/* The signature section: the visitor picks a symptom and the cutaway shows what is likely happening below it. */
+import { getImage, Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import soil from '../../assets/soil.webp';
+import sprinkler from '../../assets/sprinkler-short.webp';
+import grass from '../../assets/grass.webp';
+const soilBg = await getImage({ src: soil, width: 1300, format: 'avif', quality: 45 });
+const signs = [
+  { id: 'dry', name: 'One patch stays brown', cause: 'Water is not reaching that spot.', text: 'It can be a clogged nozzle, a head knocked out of line or low pressure in that zone. The rest of the lawn looks fine because the other heads still work.', service: 'Irrigation System Inspection' },
+  { id: 'puddle', name: 'A puddle that will not dry', cause: 'A fitting is probably leaking near the surface.', text: 'Sandy soil drains fast. When water stands anyway, something keeps feeding it, usually a cracked fitting or a valve that no longer closes.', service: 'Irrigation System Repair' },
+  { id: 'bill', name: 'The water bill jumped', cause: 'A buried pipe may be losing water every cycle.', text: 'In sand the water goes straight down, so the lawn can look perfect while the pipe leaks. The bill is often the first sign you get.', service: 'Irrigation System Repair' },
+  { id: 'broken', name: 'A head shoots straight up', cause: 'The nozzle is probably broken or gone.', text: 'Mowers, foot traffic and ice can all do it. One open head also takes pressure from the other heads in its zone, so the whole area waters badly.', service: 'Irrigation System Repair' },
+];
+---
+<section class="check" aria-labelledby="check-h" data-sign="dry" id="lawn-check" style={`--soil:url(${soilBg.src})`}>
+  <div class="wrap grid">
+    <div class="ask">
+      <h2 id="check-h" class="h2">What is your lawn telling you?</h2>
+      <p class="intro">Pick what you see from the porch. We show you what is likely going on below it.</p>
+      <div class="tabs" role="tablist" aria-label="Lawn symptoms" aria-orientation="vertical">
+        {signs.map((s, i) => <button role="tab" type="button" id={`tab-${s.id}`} aria-controls={`sign-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-id={s.id}>{s.name}<Icon name="arrow" /></button>)}
+      </div>
+    </div>
+    <div class="show">
+      <div class="scene" aria-hidden="true"><div class="stage">
+        <div class="lawn"><Image src={grass} alt="" widths={[900, 1500]} sizes="900px" /></div>
+        <div class="lawn burnt"><Image src={grass} alt="" widths={[900, 1500]} sizes="900px" /></div>
+        <canvas></canvas>
+        <div class="riser"></div>
+        <div class="earth"></div>
+        <svg viewBox="0 0 680 372">
+          <defs>
+            <filter id="seep" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="4" /><feDisplacementMap in="SourceGraphic" scale="46" result="d" /><feGaussianBlur in="d" stdDeviation="7" /></filter>
+            <filter id="soft"><feGaussianBlur stdDeviation="1.6" /></filter>
+            <linearGradient id="pool" x2="0" y2="1"><stop stop-color="#d9eef9" /><stop offset="1" stop-color="#5d9cc2" /></linearGradient>
+          </defs>
+          <g class="pr"><g class="s-puddle" transform="translate(0 -31) scale(1 .893)"><path d="M348 270C380 236 420 214 470 198C540 196 590 204 602 214C580 262 470 300 392 318C356 324 338 296 348 270Z" fill="#4a2f14" opacity=".72" filter="url(#seep)" /></g></g>
+          <g class="pl"><g class="s-bill"><path d="M132 312C158 288 226 286 254 308C280 330 290 358 288 410H96C96 358 108 332 132 312Z" fill="#4a2f14" opacity=".78" filter="url(#seep)" /></g></g>
+        </svg>
+        <Image class="unit" src={sprinkler} alt="" widths={[800, 1400]} sizes="720px" />
+        <svg viewBox="0 0 680 372">
+          <g class="pr"><g class="s-puddle" transform="translate(0 -31) scale(1 .893)"><path d="M404 192C424 184 452 186 476 181C508 176 548 180 574 183C600 185 626 188 630 193C612 202 574 201 540 204C500 208 470 203 446 202C424 201 406 198 404 192Z" fill="url(#pool)" filter="url(#soft)" opacity=".92" /><path d="M470 190C500 186 532 186 556 189" stroke="#fff" stroke-width="2" fill="none" opacity=".8" stroke-linecap="round" /></g></g>
+          <g class="pl"><g class="s-bill"><path class="drip" d="M181 339C179 349 174 359 167 372M193 339C194 350 193 361 192 372M205 339C207 349 212 359 219 372" stroke="#bfe6fb" stroke-width="4" stroke-linecap="round" fill="none" /><path d="M178 327l8 5 6-6 8 6 6-5" stroke="#e6f6ff" stroke-width="3" fill="none" stroke-linejoin="round" /></g></g>
+        </svg>
+      </div></div>
+      <div class="answers">
+      {signs.map((s, i) => (
+        <div class="answer" role="tabpanel" id={`sign-${s.id}`} aria-labelledby={`tab-${s.id}`} tabindex="0" inert={i !== 0}>
+          <div><h3>{s.cause}</h3><p>{s.text}</p></div>
+          <a class="btn btn-forest" href="#request" data-service={s.service} data-note={`${s.name}.`}>Have Vinicios check it<Icon name="arrow" /></a>
+        </div>
+      ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .check { background: #dcebf3; padding-block: var(--sec); }
+  .grid { display: grid; gap: 40px clamp(32px, 5vw, 80px); }
+  .intro { margin-top: 16px; font-size: 1.125rem; color: #29465a; max-width: 40ch; }
+  .tabs { margin-top: clamp(24px, 3vw, 40px); display: grid; gap: 8px; }
+  .tabs button { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; padding: 12px 22px; border-radius: 16px; background: #fff; color: var(--color-navy); font-weight: 600; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.25; text-align: left; transition: background-color .25s, color .25s; }
+  .tabs button:hover { background: #f2f8ea; }
+  .tabs button[aria-selected='true'] { background: var(--color-navy); color: #fff; }
+  .tabs > button :global(svg) { width: 22px; height: 22px; flex: none; opacity: 0; transform: translateX(-8px); transition: opacity .25s, transform .4s var(--ease-water); }
+  .tabs > button:hover :global(svg), .tabs > [aria-selected='true'] :global(svg) { opacity: 1; transform: none; }
+  /* Phones read it like an FAQ: the card opens right under the symptom that was tapped. Tapping it again closes it. */
+  @media (max-width: 767px) {
+    .ask > :is(h2, .intro) { text-align: center; margin-inline: auto; }
+    .tabs > button :global(svg) { opacity: .55; transform: rotate(90deg); }
+    .tabs > button[aria-selected='true'] :global(svg) { transform: rotate(-90deg); }
+    .tabs .show { margin-block: 2px 10px; animation: open .45s var(--ease-water); }
+    .check:global(.shut) .show { display: none; }
+    .check:global(.shut) .tabs button[aria-selected='true'] { background: #fff; color: var(--color-navy); }
+    .check:global(.shut) .tabs > button[aria-selected='true'] :global(svg) { transform: rotate(90deg); }
+  }
+  @keyframes open { from { opacity: 0; transform: translateY(-10px); } }
+  .show { border-radius: 28px; overflow: clip; background: #fff; }
+  .scene { overflow: clip; background: linear-gradient(#8fc0dd, #dff0f8 34%); }
+  .stage { position: relative; isolation: isolate; aspect-ratio: 680 / 372; }
+  .stage > :global(*) { position: absolute; }
+  .stage > svg, canvas { inset: 0; width: 100%; height: 100%; }
+  .earth { inset: 36% 0 0; background: var(--soil) 50% 0 / 177% auto; }
+  .lawn { left: -4%; width: 108%; bottom: 56.6%; }
+  .lawn :global(img) { width: 100%; height: auto; }
+  .burnt { filter: sepia(.85) saturate(1.05) hue-rotate(-4deg) brightness(1.12); -webkit-mask-image: radial-gradient(ellipse 17% 130% at 79% 100%, #000 55%, transparent); mask-image: radial-gradient(ellipse 17% 130% at 79% 100%, #000 55%, transparent); }
+  .stage > :global(.unit) { left: -2%; width: 104%; max-width: none; height: auto; top: 37.4%; }
+  .riser { left: 47.2%; width: 5.6%; top: 25.9%; height: 14.8%; border-radius: 5px 5px 0 0; background: linear-gradient(90deg, #0a1722, #24435c 34%, #12283a 70%, #060e15); }
+  .riser::before { content: ''; position: absolute; left: -14%; right: -14%; top: -3px; height: 9px; border-radius: 4px; background: linear-gradient(90deg, #101d28, #3c5b72 34%, #0d1922); }
+  .burnt, .s-puddle, .s-bill { opacity: 0; transition: opacity .7s; }
+  [data-sign='dry'] .burnt, [data-sign='puddle'] .s-puddle, [data-sign='bill'] .s-bill { opacity: 1; }
+  .drip { stroke-dasharray: 10 16; animation: drip 1s linear infinite; }
+  @keyframes drip { to { stroke-dashoffset: -26; } }
+  /* All answers share one cell, so switching symptoms never moves the page. */
+  .answers { display: grid; }
+  .answer { grid-area: 1 / 1; align-content: space-between; display: grid; gap: 20px; padding: clamp(22px, 2.6vw, 34px); }
+  .answer[inert] { visibility: hidden; }
+  h3 { font-weight: 600; font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.25; color: var(--color-navy); }
+  .answer p { margin-top: 8px; color: #33495a; max-width: 58ch; }
+  .answer .btn { justify-self: start; }
+  @media (min-width: 1000px) { .grid { grid-template-columns: 6fr 7fr; align-items: center; } }
+  @media (max-width: 999px) { .tabs button { min-height: 58px; } }
+  @media (min-width: 600px) and (max-width: 999px) { .answer { grid-template-columns: 1fr auto; align-items: center; align-content: center; gap: 32px; } }
+  /* Phones zoom in on the sprinkler, so the short scene stays readable. */
+  /* Phones crop the scene at both sides, so the leak marks move in where they can be seen. */
+  @media (max-width: 599px) { .pr { transform: matrix(.78, 0, 0, 1, 89, 0); } .pl { transform: translateX(44px); } }
+  @media (max-width: 599px) { .stage { width: 130%; margin-left: -15%; } .answer .btn { justify-self: stretch; } }
+</style>
+<script>
+  const section = document.getElementById('lawn-check')!;
+  const tabs = [...section.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const canvas = section.querySelector('canvas')!, ctx = canvas.getContext('2d')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  type Drop = { x: number; y: number; vx: number; vy: number; age: number; life: number };
+  let drops: Drop[] = [], w = 0, h = 0, last = 0, frame = 0, sign = 'dry';
+  const size = () => {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * r; canvas.height = h * r;
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+    if (calm) still();
+  };
+  const spawn = (): Drop => {
+    const k = w / 680, side = Math.random() < 0.5 ? -1 : 1;
+    let angle = side * (0.86 + Math.random() * 0.34), speed = (330 + Math.random() * 90) * k;
+    if (sign === 'dry' && side > 0) speed *= 0.34;
+    if (sign === 'puddle') speed *= 0.72;
+    if (sign === 'broken') { angle = (Math.random() - 0.5) * 0.3; speed = (215 + Math.random() * 60) * k; }
+    return { x: w * 0.5 + (sign === 'broken' ? 0 : side * 10 * k), y: h * 0.259, vx: Math.sin(angle) * speed, vy: -Math.cos(angle) * speed, age: 0, life: 1.5 };
+  };
+  const step = (dt: number) => {
+    const k = w / 680;
+    for (let n = 0; n < 4 && drops.length < 420; n++) drops.push(spawn());
+    drops = drops.filter((d) => (d.age += dt) < d.life && d.y < h * 0.38);
+    for (const d of drops) { d.vy += 420 * k * dt; d.x += d.vx * dt; d.y += d.vy * dt; }
+  };
+  const draw = () => {
+    const k = w / 680;
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineCap = 'round'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.1 * k;
+    for (const d of drops) {
+      ctx.globalAlpha = 0.9 * (1 - (d.age / d.life) * 0.6);
+      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.vx * 0.026, d.y - d.vy * 0.026); ctx.stroke();
+    }
+  };
+  const still = () => { drops = []; for (let i = 0; i < 90; i++) step(1 / 60); draw(); };
+  const tick = (now: number) => { step(Math.min((now - last) / 1000, 0.04)); last = now; draw(); frame = requestAnimationFrame(tick); };
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.inert = !on;
+    });
+    section.dataset.sign = sign = tab.dataset.id!;
+    if (focus) tab.focus();
+    if (calm) still();
+  };
+  const card = section.querySelector<HTMLElement>('.show')!, home = card.parentElement!;
+  const narrow = matchMedia('(max-width: 767px)');
+  const place = () => {
+    if (narrow.matches) tabs.find((t) => t.getAttribute('aria-selected') === 'true')!.after(card);
+    else { home.append(card); section.classList.remove('shut'); }
+  };
+  narrow.addEventListener('change', place);
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      const again = tab.getAttribute('aria-selected') === 'true';
+      select(tab);
+      section.classList.toggle('shut', narrow.matches && again && !section.classList.contains('shut'));
+      place();
+    });
+    tab.addEventListener('keydown', (event) => {
+      const moves: Record<string, number> = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+      const to = moves[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      section.classList.remove('shut');
+      select(tabs[(to + tabs.length) % tabs.length], true);
+      place();
+    });
+  });
+  place();
+  new ResizeObserver(size).observe(canvas);
+  if (!calm) new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(frame);
+    if (entry.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  }).observe(canvas);
+</script>

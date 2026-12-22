@@ -1,0 +1,33 @@
+---
+/* Endless band under the hero. Four identical groups slide by one group width, so the loop has no visible seam. */
+interface Props { tone?: 'navy' | 'lime' }
+const { tone = 'navy' } = Astro.props;
+const items = ['Owner operated', '10+ years experience', 'Based on Cape Cod', 'Sprinkler installation', 'Spring start-up', 'Repairs', 'Winterization', 'Landscaping lights'];
+---
+<section class:list={['band', tone, tone === 'navy' && 'on-dark']} aria-label="Ferrari Irrigation at a glance">
+  <div class="track">
+    {[0, 1, 2, 3].map((copy) => (
+      <ul aria-hidden={copy > 0 ? 'true' : undefined}>
+        {items.map((item) => <li>{item}<img src={tone === 'navy' ? '/brand/mark-white.svg' : '/brand/mark-mono.svg'} width="559" height="212" alt="" /></li>)}
+      </ul>
+    ))}
+  </div>
+</section>
+<style>
+  .band { position: relative; z-index: 0; overflow: clip; }
+  .navy { background: var(--color-navy); color: #fff; }
+  .lime { background: var(--color-lime); color: var(--color-deep); }
+  .track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+  .band:hover .track { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-25%); } }
+  ul { display: flex; flex: none; }
+  li { display: flex; align-items: center; height: 64px; font-weight: 600; font-size: 1.1875rem; white-space: nowrap; }
+  li img { width: 54px; height: auto; margin-inline: 30px; }
+  @media (max-width: 899px) {
+    li { height: 58px; font-size: 1.0625rem; }
+    li img { width: 46px; margin-inline: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+  }
+</style>

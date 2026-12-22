@@ -1,0 +1,86 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { business } from '../../data/business';
+import house from '../../assets/house.jpg';
+
+import { field, stroke, type Jet } from '../../lib/jets';
+import type { ImageMetadata } from 'astro';
+interface Props { photo?: ImageMetadata; alt?: string; position?: string }
+const { photo = house, alt = 'Shingled Cape Cod home behind a wide green lawn', position = '42% 60%' } = Astro.props;
+const wide: Jet[] = [
+  { pts: [[652, 622], [780, 300], [1130, 118], [1570, 122]], w: 30, fill: '#59a03e', open: true },
+  { pts: [[648, 622], [760, 268], [1090, 60], [1510, 66]], w: 24, fill: '#3a84b4' },
+  { pts: [[645, 622], [742, 240], [1000, 34], [1350, 28]], w: 10, fill: '#124672' },
+  { pts: [[642, 622], [728, 236], [900, 60], [1130, 40]], w: 7, fill: '#8fbf3f' },
+]
+/* Center line of a band, started a little lower so the reveal has no cut at the foot. Drawing it in a mask makes the band shoot up like water. */
+const line = ({ pts: [a, b, c, d] }: Jet) => `M${a[0] - (b[0] - a[0]) * 0.1} ${a[1] - (b[1] - a[1]) * 0.1}L${a}C${b} ${c} ${d}`;
+---
+<section id="about" class="about" aria-labelledby="about-h">
+  <div class="photo"><Picture src={photo} formats={['avif', 'webp']} widths={[900, 1400, 2000]} sizes="(max-width: 899px) 200vw, 90vw" alt={alt} loading="lazy" style={`object-position:${position}`} /></div>
+  <svg class="arc" viewBox="0 0 1536 620" preserveAspectRatio="none" aria-hidden="true">
+    <path class="field" d={field(wide[0].pts, 622)} />
+    <defs>
+      {wide.map((j, i) => (
+        <mask id={`band-${i}`} maskUnits="userSpaceOnUse" x="0" y="-60" width="1600" height="760">
+          <path class="draw" d={line(j)} pathLength="1" stroke-width={j.w * 1.25} style={`--i:${i}`} />
+        </mask>
+      ))}
+    </defs>
+    {wide.map((j, i) => <path fill={j.fill} d={stroke(j)} mask={`url(#band-${i})`} />)}
+  </svg>
+  <svg class="top" viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#59a03e" d="M0 0H390V36C300 58 200 60 110 44S30 26 0 34Z" />
+    <path fill="#3a84b4" d="M0 0H390V28C300 50 200 52 110 36S30 18 0 26Z" />
+    <path fill="#124672" d="M0 0H390V21C300 43 200 45 110 29S30 11 0 19Z" />
+    <path fill="#8fbf3f" d="M0 0H390V15C300 37 200 39 110 23S30 5 0 13Z" />
+    <path fill="#fff" d="M0 -1H390V11C300 33 200 35 110 19S30 1 0 9Z" />
+  </svg>
+  <div class="wrap copy">
+    <h2 id="about-h" class="h2">10+ years on Cape Cod</h2>
+    <p>Ferrari Irrigation Inc. is Vinicios Ferrari Orlandelli. He started in landscaping, then moved to irrigation, and has spent more than 10 years working in yards across the Cape.</p>
+    <p>He knows how sandy coastal soil and hard Massachusetts winters test every outdoor system. You deal directly with him from the first call to the final walkthrough.</p>
+    <a class="btn btn-forest" href={`tel:${business.phoneE164}`}><Icon name="phone" />Talk to the owner</a>
+  </div>
+</section>
+<style>
+  .about { position: relative; overflow: clip; background: #fff; }
+  .photo { position: absolute; inset: 0 0 0 34%; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .arc { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .field { fill: #fff; }
+  .top { display: none; }
+  .draw { fill: none; stroke: #fff; stroke-linecap: round; stroke-dasharray: 1 2; }
+  .arc:global(.wait) .draw { stroke-dashoffset: 1; }
+  .arc:global(.play) .draw { transition: stroke-dashoffset 1.7s cubic-bezier(.3, .7, .15, 1) calc(var(--i) * .16s); }
+  .copy { position: relative; min-height: 640px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 72px; }
+  p { margin-top: 20px; max-width: 46ch; font-size: 1.0625rem; color: #33495a; }
+  .h2 { white-space: nowrap; font-size: clamp(1.75rem, 3.5vw, 3.5rem); }
+  p + p { max-width: 42ch; }
+  .btn { margin-top: 30px; }
+  @media (max-width: 1099px) { p, p + p { max-width: 36ch; } }
+  @media (max-width: 899px) {
+    .about { display: flex; flex-direction: column; }
+    .copy { order: 1; min-height: 0; padding-block: var(--sec) 0; align-items: center; text-align: center; }
+    p, p + p { max-width: 60ch; }
+    .photo { position: relative; inset: auto; order: 2; height: 330px; margin-top: 8px; }
+    /* Phones: the photo takes the full width and the bands become a wave along its top edge. */
+    .arc { display: none; }
+    .photo { height: min(340px, 82vw); }
+    .top { display: block; position: absolute; z-index: 1; left: 0; bottom: calc(min(340px, 82vw) - 44px); width: 100%; height: 46px; }
+  }
+</style>
+<script>
+  /* The bands are visible by default. They only wait hidden when motion is welcome and the section is still below the screen. */
+  const arc = document.querySelector('.about .arc')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && arc.getBoundingClientRect().top > innerHeight * 0.7) {
+    arc.classList.add('wait');
+    new IntersectionObserver(([entry], watcher) => {
+      if (!entry.isIntersecting) return;
+      watcher.disconnect();
+      arc.classList.add('play');
+      arc.classList.remove('wait');
+    }, { threshold: 0.4 }).observe(arc);
+  }
+</script>

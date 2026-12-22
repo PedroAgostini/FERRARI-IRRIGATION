@@ -1,0 +1,50 @@
+---
+import { business, nav, services } from '../data/business';
+const year = new Date().getFullYear();
+---
+<footer class="foot on-dark">
+  <img class="mark" src="/brand/mark-mono.svg" width="559" height="212" alt="" loading="lazy" />
+  <div class="wrap grid">
+    <div class="brand">
+      <img src="/brand/logo-1.svg" width="559" height="357" alt="Ferrari Irrigation Inc." loading="lazy" />
+      <p>Sprinkler installation, repair and seasonal service across Cape Cod, handled by the owner.</p>
+    </div>
+    <nav aria-label="Footer"><h2>Explore</h2><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
+    <div><h2>Services</h2><ul>{services.map((s) => <li><a href={s.href ?? '/#request'} data-service={s.href ? undefined : s.name}>{s.name}</a></li>)}</ul></div>
+    <div><h2>Contact</h2><ul>
+      <li><a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a></li>
+      <li><a href={`sms:${business.phoneE164}`}>Send a text</a></li>
+      <li><a href={`mailto:${business.email}`}>{business.email}</a></li>
+      <li><a href={business.instagram} rel="noopener">Instagram</a></li>
+      {business.facebook && <li><a href={business.facebook} rel="noopener">Facebook</a></li>}
+      <li class="plain">{business.hours}</li>
+    </ul></div>
+  </div>
+  <div class="wrap end">
+    <p>&copy; {year} {business.name} All rights reserved.</p>
+    <ul class="legal"><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/terms-of-use">Terms of Use</a></li></ul>
+    <p>Developed by <a class="credit" href="https://eusouts.com.br/" target="_blank" rel="noopener">Eu Sou TS</a></p>
+  </div>
+</footer>
+<style>
+  .foot { position: relative; overflow: clip; background: var(--color-deep); color: #d6e5ef; padding-block: clamp(56px, 6vw, 88px) 32px; }
+  .mark { position: absolute; right: -4%; bottom: -8%; width: min(900px, 120%); height: auto; opacity: .06; filter: brightness(0) invert(1); pointer-events: none; }
+  .grid { position: relative; display: grid; gap: 40px 48px; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+  .brand img { width: 230px; height: auto; }
+  .brand p { margin-top: 20px; max-width: 34ch; }
+  h2 { font-weight: 600; font-size: 1.0625rem; color: #fff; margin-bottom: 8px; }
+  li a, .plain { display: block; padding-block: 6px; font-size: .9375rem; overflow-wrap: anywhere; }
+  li a:hover { color: var(--color-lime); text-decoration: underline; text-underline-offset: 5px; }
+  .end { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; margin-top: 56px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .18); font-size: .875rem; }
+  .end p:first-child { max-width: 80ch; }
+  .legal { display: flex; gap: 8px 24px; flex-wrap: wrap; justify-content: center; }
+  .legal a { color: #d6e5ef; text-decoration: underline; text-underline-offset: 3px; }
+  .legal a:hover { color: var(--color-lime); }
+  .credit { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+  .credit:hover { color: var(--color-lime); }
+  @media (max-width: 599px) {
+    .grid, .end { text-align: center; }
+    .brand img, .brand p { margin-inline: auto; }
+    .end { flex-direction: column; align-items: center; }
+  }
+</style>

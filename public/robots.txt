@@ -1,0 +1,7 @@
+# Ferrari Irrigation Inc.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /clear-cache
+
+Sitemap: https://ferrari.escolats.com.br/sitemap-index.xml
