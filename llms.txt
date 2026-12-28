@@ -27,6 +27,7 @@
 - [Sprinkler System Installation](https://ferrari.escolats.com.br/sprinkler-system-installation): custom underground systems mapped to the yard's layout and water pressure.
 - [Irrigation System Repair](https://ferrari.escolats.com.br/irrigation-system-repair): leaks, broken heads and valves found and fixed, every zone checked.
 - [Spring Irrigation Start-Up](https://ferrari.escolats.com.br/spring-irrigation-start-up): slow turn-on, leak check, cleaned heads, every zone and the timer set.
+- [Irrigation System Inspection](https://ferrari.escolats.com.br/irrigation-system-inspection): every zone run, heads, valves and timer checked, with an honest report.
 - [Irrigation Winterization](https://ferrari.escolats.com.br/irrigation-winterization): fall shutdown that protects pipes and valves from the freeze.
 - [Contact card](https://ferrari.escolats.com.br/redirect): phone, text, email and social links.
 - [Privacy Policy](https://ferrari.escolats.com.br/privacy-policy)
